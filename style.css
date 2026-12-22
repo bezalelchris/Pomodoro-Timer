@@ -138,3 +138,24 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   body, .progress, .main-btn { transition: none; }
 }
+
+.settings { width: 100%; max-width: 340px; font-size: 0.9375rem; }
+.settings summary { width: max-content; margin: 0 auto; padding: 6px 10px; border-radius: 8px; cursor: pointer; color: var(--soft); font-weight: 600; }
+.settings summary:focus-visible, .settings input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.settings[open] { padding-bottom: 4px; }
+.lengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.lengths label { display: grid; gap: 4px; color: var(--soft); }
+.lengths input {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgb(0 0 0 / 0.16);
+  border: 1px solid var(--faint);
+  border-radius: 8px;
+}
+.unit { margin: 8px 0 12px; color: var(--soft); font-size: 0.875rem; }
+.link { padding: 0; border: 0; background: none; text-decoration: underline; }
+.check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--ink); }

@@ -23,10 +23,12 @@
 
 ## Features
 
-- **Focus, short break and long break** modes (25 / 5 / 15 min), each with its own color so you can tell where you are from across the room.
+- **Focus, short break and long break** modes (25 / 5 / 15 min by default, adjustable from 1 to 180), each with its own color so you can tell where you are from across the room.
 - **Auto-advances** through the cycle: focus → short break, and a long break after every fourth session.
 - **Progress ring** that drains as time runs out, plus a live countdown in the browser tab title.
 - **Chime** when a session ends, generated with the Web Audio API (no sound files).
+- **Optional desktop notification** when a session ends.
+- **Remembers your day:** finished sessions and settings survive a refresh, and the count resets at midnight. Skipped sessions don't count.
 - **Keyboard shortcuts:** Space to start/pause, R to reset, N to skip.
 - Mobile layout, dark mode, visible focus states and reduced-motion support.
 
@@ -34,7 +36,7 @@
 
 | Problem | Fix |
 |---|---|
-| Counting down with `setInterval(…, 1000)` drifts, and browsers throttle timers in background tabs, so the clock fell behind. | The timer stores an end timestamp and recomputes the remaining time on every tick, so it stays exact even when the tab is hidden. |
+| Counting down with `setInterval(…, 1000)` drifts, and browsers throttle timers in background tabs, so the clock fell behind. | The timer stores an end timestamp and recomputes the remaining time on every tick, so the time shown is right whenever you come back. (Browsers can still delay the chime in a hidden tab, by up to about a minute.) |
 | The old version used `alert()` when time was up, which blocks the page. | A chime plus a color and status change signal the switch without interrupting. |
 
 ## Run locally
@@ -49,6 +51,4 @@ open index.html        # or just double-click it
 
 ## Roadmap
 
-- Custom session lengths
-- Desktop notifications
 - Task list attached to each focus session

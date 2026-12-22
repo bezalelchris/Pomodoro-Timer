@@ -44,6 +44,18 @@
       <p id="session-count" class="session-count"></p>
     </div>
 
+    <details class="settings">
+      <summary>Settings</summary>
+      <div class="lengths">
+        <label>Focus <input type="number" data-length="focus" min="1" max="180" step="1" inputmode="numeric"></label>
+        <label>Short break <input type="number" data-length="short" min="1" max="180" step="1" inputmode="numeric"></label>
+        <label>Long break <input type="number" data-length="long" min="1" max="180" step="1" inputmode="numeric"></label>
+      </div>
+      <p class="unit">Minutes, 1 to 180. <button id="defaults" class="link" type="button">Use 25 / 5 / 15</button></p>
+      <label class="check"><input id="notify" type="checkbox"> Desktop notification when time's up</label>
+      <p id="notify-hint" class="unit" hidden>Notifications are blocked for this site in your browser settings.</p>
+    </details>
+
     <p class="keys">Space to start or pause · R to reset · N to skip</p>
   </main>
 
